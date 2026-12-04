@@ -1,0 +1,2124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Инструкции — А-Страхование · Бэкофис</title>
+  <style>
+    @font-face {
+      font-family: 'Styrene A LC';
+      src: url('assets/fonts/styrenealc-regular.woff2') format('woff2');
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Styrene A LC';
+      src: url('assets/fonts/styrenealc-medium.woff2') format('woff2');
+      font-weight: 500;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Styrene A LC';
+      src: url('assets/fonts/styrenealc-bold.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    :root {
+      --ink-900: #0e0f10;
+      --ink-700: #33373a;
+      --ink-500: #5a6065;
+      --ink-400: #7a8085;
+      --line: #e4e2de;
+      --line-strong: #c9c7c2;
+      --line-soft: #efede9;
+      --canvas: #f2f2f2;
+      --paper: #ffffff;
+      --paper-warm: #faf9f7;
+      --brand: #ef3124;
+      --brand-action: #d6281c;
+      --brand-hover: #b31b10;
+      --brand-wash: #fbedeb;
+      --success: #1e6b45;
+      --success-wash: #e9f2ec;
+      --warning: #8a5a00;
+      --warning-wash: #f8efdc;
+      --danger: #a81e15;
+      --danger-wash: #f8e9e7;
+      --focus: rgba(239, 49, 36, 0.38);
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 10px;
+      --font-ui: 'Styrene A LC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Roboto Mono', Menlo, monospace;
+      --shadow-drop: 0 8px 24px rgba(14, 15, 16, 0.12);
+      --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink-900);
+      font-family: var(--font-ui);
+      font-size: 15px;
+      line-height: 20px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; border: 0; background: none; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p { margin: 0; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    table { border-collapse: collapse; }
+    img, svg { display: block; }
+    ::selection { background: var(--brand-wash); color: var(--brand-hover); }
+    :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #d7d4ce; border: 2px solid var(--canvas); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #bcb8b0; }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: 0 0 auto;
+      pointer-events: none;
+    }
+    .icon--sm { width: 14px; height: 14px; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .muted { color: var(--ink-500); }
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0);
+      white-space: nowrap; border: 0;
+    }
+
+    /* ── Topbar ─────────────────────────────────────────────────────────── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 0 20px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar__menu-btn {
+      display: none;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: var(--radius-sm);
+      color: var(--ink-500);
+    }
+    .topbar__menu-btn:hover { background: var(--paper-warm); color: var(--ink-900); }
+    .topbar__brand { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
+    .topbar__logo { height: 24px; width: auto; }
+    .topbar__divider { width: 1px; height: 24px; background: var(--line); }
+    .topbar__product {
+      font-size: 11.5px;
+      line-height: 14px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--ink-500);
+      white-space: nowrap;
+    }
+    .topbar__search {
+      flex: 1 1 420px;
+      max-width: 460px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 9px 0 11px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      background: #f5f4f1;
+      color: var(--ink-500);
+      font-size: 13.5px;
+      text-align: left;
+      transition: border-color 120ms var(--ease), background 120ms var(--ease);
+    }
+    .topbar__search span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .topbar__search kbd { margin-left: auto; }
+    .topbar__search:hover { border-color: var(--line-strong); background: var(--paper); }
+    .topbar__right { display: flex; align-items: center; gap: 4px; margin-left: auto; flex: 0 0 auto; }
+    .env-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 22px;
+      padding: 0 7px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.06em;
+      color: var(--ink-500);
+      margin-right: 8px;
+    }
+    .env-chip__dot { width: 5px; height: 5px; border-radius: 50%; background: var(--success); }
+    .topbar__icon-btn {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      color: var(--ink-500);
+      position: relative;
+      transition: background 120ms var(--ease), color 120ms var(--ease);
+    }
+    .topbar__icon-btn:hover { background: var(--paper-warm); color: var(--ink-900); }
+    .topbar__badge {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      min-width: 13px;
+      height: 13px;
+      padding: 0 3px;
+      display: grid;
+      place-items: center;
+      background: var(--brand);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1.5px solid var(--paper);
+    }
+    .topbar__user {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 4px 0 6px;
+      border-radius: var(--radius-sm);
+      margin-left: 4px;
+    }
+    .topbar__user:hover { background: var(--paper-warm); }
+    .avatar {
+      width: 30px;
+      height: 30px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--ink-900);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      flex: 0 0 auto;
+    }
+    .topbar__user-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
+    .topbar__user-name { font-size: 13px; line-height: 15px; font-weight: 600; }
+    .topbar__user-role { font-size: 11.5px; line-height: 14px; color: var(--ink-500); white-space: nowrap; }
+
+    kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 18px;
+      min-width: 18px;
+      padding: 0 4px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--paper);
+      color: var(--ink-500);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    /* ── Shell / rail ───────────────────────────────────────────────────── */
+    .shell {
+      display: grid;
+      grid-template-columns: 264px minmax(0, 1fr);
+      align-items: start;
+      min-height: calc(100vh - 56px);
+    }
+    .rail {
+      position: sticky;
+      top: 56px;
+      height: calc(100vh - 56px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--paper);
+      border-right: 1px solid var(--line);
+      overflow: hidden;
+      z-index: 60;
+    }
+    .rail__top { min-height: 0; display: flex; flex-direction: column; }
+    .rail__create { padding: 16px 12px 6px; }
+    .rail__nav { overflow-y: auto; overflow-x: hidden; padding: 2px 12px 20px; scrollbar-width: thin; }
+    .rail__group { margin-top: 17px; }
+    .rail__group:first-child { margin-top: 10px; }
+    .rail__group-title {
+      padding: 0 10px;
+      margin-bottom: 5px;
+      font-size: 10.5px;
+      line-height: 14px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--ink-500);
+    }
+    .rail__item {
+      position: relative;
+      height: 34px;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-radius: var(--radius-sm);
+      color: var(--ink-700);
+      font-size: 14px;
+      line-height: 18px;
+      width: 100%;
+      text-align: left;
+      transition: background 120ms var(--ease), color 120ms var(--ease);
+    }
+    .rail__item:hover { background: var(--paper-warm); color: var(--ink-900); }
+    .rail__item.is-active { background: var(--brand-wash); color: var(--brand-hover); font-weight: 600; }
+    .rail__item.is-active::before {
+      content: '';
+      position: absolute;
+      left: -12px;
+      top: 6px;
+      bottom: 6px;
+      width: 3px;
+      border-radius: 0 2px 2px 0;
+      background: var(--brand);
+    }
+    .rail__item-icon { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; color: var(--ink-500); flex: 0 0 auto; }
+    .rail__item.is-active .rail__item-icon { color: var(--brand-action); }
+    .rail__item-label { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rail__item-badge { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-500); }
+    .rail__item.is-active .rail__item-badge { color: var(--brand-hover); }
+    .rail__bottom { border-top: 1px solid var(--line-soft); padding: 8px 12px 12px; }
+    .rail__item--muted { color: var(--ink-500); font-size: 13.5px; }
+    .rail__version {
+      padding: 9px 10px 0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-500);
+      white-space: nowrap;
+    }
+    .rail-scrim { display: none; }
+
+    /* ── Buttons ────────────────────────────────────────────────────────── */
+    .btn {
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0 12px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      line-height: 1;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background 120ms var(--ease), border-color 120ms var(--ease), color 120ms var(--ease);
+    }
+    .btn--primary { background: var(--brand-action); color: #fff; }
+    .btn--primary:hover { background: var(--brand-hover); }
+    .btn--secondary { background: var(--paper); border-color: var(--line-strong); color: var(--ink-900); }
+    .btn--secondary:hover { border-color: #a9a6a0; background: var(--paper-warm); }
+    .btn--ghost { background: transparent; color: var(--ink-700); }
+    .btn--ghost:hover { background: #f1efeb; }
+    .btn--sm { height: 30px; padding: 0 9px; font-size: 13px; gap: 5px; }
+    .btn--full { width: 100%; justify-content: flex-start; }
+    .btn--full .btn__label { flex: 1; text-align: left; }
+
+    /* ── Page header ────────────────────────────────────────────────────── */
+    .main { min-width: 0; padding: 22px 28px 64px; }
+    .page { max-width: 1660px; margin: 0 auto; animation: fade-up 160ms var(--ease); }
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      line-height: 16px;
+      color: var(--ink-500);
+      margin-bottom: 10px;
+    }
+    .breadcrumbs__item { display: inline-flex; align-items: center; gap: 2px; }
+    .breadcrumbs__item a:hover { color: var(--brand-hover); }
+    .breadcrumbs__sep { color: #b7b2aa; margin: 0 3px; }
+    .page-head__row { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+    .page-head__title-wrap { min-width: 0; border-left: 3px solid var(--brand); padding-left: 14px; }
+    .page-head__eyebrow {
+      font-size: 11px;
+      line-height: 14px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-500);
+      margin-bottom: 3px;
+    }
+    .page-head__title {
+      font-size: 32px;
+      line-height: 36px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      color: var(--ink-900);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .page-head__meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 7px;
+      font-size: 13.5px;
+      line-height: 17px;
+      color: var(--ink-500);
+    }
+    .page-head__meta strong { color: var(--ink-900); font-weight: 600; }
+    .meta-sep { width: 1px; height: 12px; background: var(--line-strong); display: inline-block; }
+    .page-head__actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; padding-top: 22px; }
+    .page-head__tabs { margin-top: 19px; }
+    .view-tabs { display: flex; align-items: center; gap: 2px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+    .view-tabs::-webkit-scrollbar { display: none; }
+    .view-tab {
+      position: relative;
+      height: 38px;
+      padding: 0 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      color: var(--ink-500);
+      white-space: nowrap;
+      transition: color 120ms var(--ease);
+    }
+    .view-tab:hover { color: var(--ink-900); }
+    .view-tab.is-active { color: var(--ink-900); font-weight: 600; }
+    .view-tab.is-active::after {
+      content: '';
+      position: absolute;
+      left: 8px; right: 8px; bottom: -1px;
+      height: 2px;
+      background: var(--brand);
+    }
+    .view-tab__count {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 14px;
+      color: var(--ink-500);
+      background: #f2f1ee;
+      border-radius: 999px;
+      padding: 0 5px;
+    }
+    .view-tab.is-active .view-tab__count { color: var(--brand-hover); background: var(--brand-wash); }
+
+    /* ── Knowledge base toolbar ─────────────────────────────────────────── */
+    .kb-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin: 18px 0 14px;
+    }
+    .kb-search {
+      flex: 1 1 360px;
+      max-width: 520px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 12px;
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      color: var(--ink-500);
+    }
+    .kb-search:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px var(--focus); }
+    .kb-search input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: var(--ink-900);
+      font-size: 14px;
+    }
+    .kb-search input::placeholder { color: var(--ink-400); }
+    .kb-search__clear { color: var(--ink-400); width: 22px; height: 22px; display: grid; place-items: center; border-radius: 3px; }
+    .kb-search__clear:hover { background: var(--paper-warm); color: var(--ink-900); }
+    .kb-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .tag-filter {
+      height: 30px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      color: var(--ink-500);
+      font-size: 12.5px;
+      line-height: 1;
+      transition: background 120ms var(--ease), border-color 120ms var(--ease), color 120ms var(--ease);
+    }
+    .tag-filter:hover { border-color: var(--line-strong); color: var(--ink-900); }
+    .tag-filter.is-active { background: var(--brand-wash); border-color: #f2c9c4; color: var(--brand-hover); font-weight: 600; }
+    .tag-filter__count { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-400); }
+    .tag-filter.is-active .tag-filter__count { color: var(--brand-hover); }
+
+    /* ── Knowledge base layout ──────────────────────────────────────────── */
+    .kb-layout {
+      display: grid;
+      grid-template-columns: 286px minmax(0, 1fr) 264px;
+      gap: 18px;
+      align-items: start;
+    }
+    .kb-tree {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 10px 8px 8px;
+      position: sticky;
+      top: 72px;
+      max-height: calc(100vh - 92px);
+      overflow: auto;
+      scrollbar-width: thin;
+    }
+    .kb-tree__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 2px 8px 9px;
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 6px;
+    }
+    .kb-tree__title {
+      font-size: 10.5px;
+      line-height: 14px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-500);
+    }
+    .kb-tree__count { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-400); }
+    .tree__branch { margin-top: 2px; }
+    .tree__node {
+      width: 100%;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      color: var(--ink-700);
+      font-size: 13.5px;
+      line-height: 17px;
+      text-align: left;
+      position: relative;
+      transition: background 120ms var(--ease), color 120ms var(--ease);
+    }
+    .tree__node:hover { background: var(--paper-warm); color: var(--ink-900); }
+    .tree__node--group { color: var(--ink-900); font-weight: 600; font-size: 13px; }
+    .tree__node--group .tree__chevron { color: var(--ink-400); transition: transform 120ms var(--ease); }
+    .tree__branch.is-collapsed > .tree__node--group .tree__chevron { transform: rotate(-90deg); }
+    .tree__branch.is-collapsed > .tree__children { display: none; }
+    .tree__children { margin-left: 12px; padding-left: 7px; border-left: 1px solid var(--line-soft); }
+    .tree__leaf {
+      padding-left: 23px;
+      color: var(--ink-700);
+      font-weight: 400;
+    }
+    .tree__leaf::before {
+      content: '';
+      position: absolute;
+      left: 11px;
+      top: 15px;
+      width: 5px;
+      height: 1px;
+      background: var(--line-strong);
+    }
+    .tree__leaf.is-active {
+      background: var(--brand-wash);
+      color: var(--brand-hover);
+      font-weight: 600;
+    }
+    .tree__leaf.is-active::before { background: var(--brand); }
+    .tree__leaf.is-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 6px;
+      bottom: 6px;
+      width: 3px;
+      border-radius: 0 2px 2px 0;
+      background: var(--brand);
+    }
+    .tree__leaf .tree__dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--line-strong);
+      margin-left: auto;
+      flex: 0 0 auto;
+    }
+    .tree__leaf.is-active .tree__dot { background: var(--brand); }
+    .tree__empty {
+      padding: 18px 10px;
+      color: var(--ink-500);
+      font-size: 13px;
+      line-height: 19px;
+      text-align: center;
+    }
+    .tree__empty strong { display: block; color: var(--ink-900); margin-bottom: 3px; }
+    .tree__legend {
+      margin-top: 10px;
+      padding: 10px 8px 4px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 11.5px;
+      line-height: 16px;
+      color: var(--ink-500);
+    }
+    .tree__legend .tag { margin-top: 5px; }
+
+    /* ── Article ────────────────────────────────────────────────────────── */
+    .kb-article {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 28px 34px 36px;
+      min-width: 0;
+    }
+    .article-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 10.5px;
+      line-height: 14px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-500);
+      margin-bottom: 10px;
+    }
+    .article-kicker__sep { width: 12px; height: 1px; background: var(--line-strong); }
+    .article-title {
+      font-size: 30px;
+      line-height: 36px;
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      color: var(--ink-900);
+      max-width: 760px;
+    }
+    .article-summary {
+      margin-top: 10px;
+      max-width: 720px;
+      font-size: 16px;
+      line-height: 24px;
+      color: var(--ink-700);
+    }
+    .article-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 14px;
+      font-size: 12.5px;
+      line-height: 17px;
+      color: var(--ink-500);
+    }
+    .article-meta strong { color: var(--ink-700); font-weight: 500; }
+    .article-tags { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 8px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--paper-warm);
+      color: var(--ink-500);
+      font-size: 11.5px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+    .tag:hover { border-color: var(--line-strong); color: var(--ink-900); }
+    .tag::before { content: '#'; color: var(--ink-400); margin-right: 3px; font-family: var(--font-mono); }
+    .article-divider { height: 1px; background: var(--line); margin: 22px 0 0; }
+    .article-body { max-width: 780px; margin-top: 26px; }
+    .article-body h2 {
+      scroll-margin-top: 74px;
+      font-size: 23px;
+      line-height: 29px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink-900);
+      margin: 36px 0 12px;
+      padding-left: 12px;
+      border-left: 3px solid var(--brand);
+    }
+    .article-body h2:first-child { margin-top: 0; }
+    .article-body h3 {
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 600;
+      color: var(--ink-900);
+      margin: 22px 0 7px;
+    }
+    .article-body p {
+      margin: 0 0 13px;
+      font-size: 15px;
+      line-height: 24px;
+      color: var(--ink-700);
+    }
+    .article-body p:last-child { margin-bottom: 0; }
+    .article-body strong { color: var(--ink-900); font-weight: 600; }
+    .article-body em { color: var(--ink-700); }
+    .article-body a { color: var(--brand-hover); text-decoration: underline; text-underline-offset: 2px; }
+    .article-body code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1;
+      padding: 2px 5px;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      background: var(--paper-warm);
+      color: var(--ink-900);
+      white-space: nowrap;
+    }
+    .article-body ul, .article-body ol { margin: 0 0 16px; }
+    .article-body li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 7px;
+      font-size: 14.5px;
+      line-height: 22px;
+      color: var(--ink-700);
+    }
+    .article-body ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 6px;
+      height: 1.5px;
+      background: var(--brand);
+    }
+    .article-body ol { counter-reset: item; }
+    .article-body ol li { padding-left: 25px; }
+    .article-body ol li::before {
+      counter-increment: item;
+      content: counter(item);
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 17px;
+      height: 17px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--brand-hover);
+    }
+    .article-body li:last-child { margin-bottom: 0; }
+
+    .lead {
+      background: var(--paper-warm);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--brand);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px 15px;
+      margin-bottom: 22px;
+    }
+    .lead__label {
+      font-size: 10.5px;
+      line-height: 14px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-hover);
+      margin-bottom: 5px;
+    }
+    .lead p { margin-bottom: 8px; font-size: 14.5px; line-height: 22px; }
+    .lead p:last-child { margin-bottom: 0; }
+
+    .callout {
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--brand);
+      background: var(--paper-warm);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin: 18px 0;
+    }
+    .callout--success { border-left-color: var(--success); background: var(--success-wash); }
+    .callout--warning { border-left-color: var(--warning); background: var(--warning-wash); }
+    .callout__label {
+      font-size: 10.5px;
+      line-height: 14px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-500);
+      margin-bottom: 5px;
+    }
+    .callout p { margin-bottom: 0; font-size: 14px; line-height: 21px; }
+    .callout p + p { margin-top: 6px; }
+
+    .timeline { margin: 0 0 18px; border-top: 1px solid var(--line-soft); }
+    .timeline li {
+      display: grid;
+      grid-template-columns: 108px minmax(0, 1fr);
+      gap: 14px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line-soft);
+      margin: 0;
+      padding-left: 0;
+    }
+    .timeline li::before { display: none; }
+    .timeline time {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 18px;
+      color: var(--ink-500);
+      white-space: nowrap;
+    }
+    .timeline div { font-size: 14px; line-height: 21px; color: var(--ink-700); }
+    .timeline strong { color: var(--ink-900); }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 16px 0 18px;
+    }
+    .flow__node {
+      position: relative;
+      min-height: 94px;
+      padding: 12px 12px 11px;
+      background: var(--paper-warm);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+    }
+    .flow__node::after { display: none; }
+    .flow__label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--ink-500);
+      margin-bottom: 7px;
+    }
+    .flow__node strong { display: block; font-size: 13px; line-height: 17px; color: var(--ink-900); }
+    .flow__node span:last-child { display: block; margin-top: 4px; font-size: 11.5px; line-height: 16px; color: var(--ink-500); }
+
+    .step {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 14px;
+      padding: 18px 0;
+      border-top: 1px solid var(--line-soft);
+    }
+    .step:first-of-type { border-top: 0; padding-top: 4px; }
+    .step__num {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 50%;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--brand-hover);
+    }
+    .step__title { font-size: 15.5px; line-height: 21px; font-weight: 600; color: var(--ink-900); }
+    .step__body p { margin-top: 6px; font-size: 14px; line-height: 21px; }
+    .step__body ul { margin-top: 6px; margin-bottom: 0; }
+    .step__body li { font-size: 14px; line-height: 21px; }
+
+    .value-list { display: flex; flex-wrap: wrap; gap: 5px; margin: 9px 0 6px; }
+    .value-list code { white-space: nowrap; }
+
+    .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 14px 0 18px; border: 1px solid var(--line); border-radius: var(--radius-sm); }
+    .data-table { width: 100%; min-width: 0; border-collapse: collapse; background: var(--paper); }
+    .data-table th {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line-strong);
+      background: var(--paper-warm);
+      text-align: left;
+      font-size: 10px;
+      line-height: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-500);
+      white-space: nowrap;
+    }
+    .data-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 13px;
+      line-height: 19px;
+      color: var(--ink-700);
+      vertical-align: top;
+    }
+    .data-table tr:last-child td { border-bottom: 0; }
+    .data-table tr:hover td { background: #fdfcfa; }
+    .data-table .num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .data-table .nowrap { white-space: nowrap; }
+    .data-table .strong { color: var(--ink-900); font-weight: 600; }
+    .data-table .danger { color: var(--danger); }
+    .data-table .success { color: var(--success); }
+
+    .formula {
+      margin: 14px 0 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--brand);
+      background: var(--paper-warm);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-900);
+      overflow-x: auto;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .formula span { color: var(--brand-hover); }
+
+    .checklist { margin: 8px 0 18px; }
+    .checklist li { padding-left: 24px; margin-bottom: 8px; }
+    .checklist li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 16px;
+      height: 16px;
+      display: grid;
+      place-items: center;
+      border: 1px solid #b9d4c4;
+      border-radius: 3px;
+      background: var(--success-wash);
+      color: var(--success);
+      font-size: 10px;
+      line-height: 1;
+    }
+
+    .inline-note {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      color: var(--ink-500);
+      font-size: 12.5px;
+      line-height: 18px;
+      margin: 14px 0;
+    }
+    .inline-note .icon { color: var(--brand-action); margin-top: 1px; }
+    .inline-note strong { color: var(--ink-700); }
+
+    .article-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .article-foot__label { font-size: 13px; color: var(--ink-500); }
+    .article-foot__actions { display: flex; gap: 6px; }
+
+    /* ── Aside ──────────────────────────────────────────────────────────── */
+    .kb-aside { position: sticky; top: 72px; display: flex; flex-direction: column; gap: 12px; }
+    .aside-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 15px 16px; }
+    .aside-card__title {
+      font-size: 10.5px;
+      line-height: 14px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-500);
+      margin-bottom: 9px;
+    }
+    .toc a {
+      display: block;
+      padding: 5px 0 5px 10px;
+      border-left: 2px solid transparent;
+      font-size: 12.5px;
+      line-height: 17px;
+      color: var(--ink-500);
+      transition: color 120ms var(--ease), border-color 120ms var(--ease);
+    }
+    .toc a:hover { color: var(--ink-900); }
+    .toc a.is-active { color: var(--brand-hover); border-left-color: var(--brand); font-weight: 600; }
+    .aside-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .related a {
+      display: block;
+      padding: 7px 0;
+      border-top: 1px solid var(--line-soft);
+      font-size: 12.5px;
+      line-height: 18px;
+      color: var(--ink-700);
+    }
+    .related a:first-child { border-top: 0; padding-top: 0; }
+    .related a:hover { color: var(--brand-hover); }
+    .related span { display: block; font-size: 10.5px; line-height: 14px; color: var(--ink-400); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .help-card { background: var(--paper-warm); }
+    .help-card p { font-size: 12.5px; line-height: 18px; color: var(--ink-500); margin-bottom: 10px; }
+
+    /* ── Toast ──────────────────────────────────────────────────────────── */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 200;
+      width: min(360px, calc(100vw - 32px));
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      background: var(--ink-900);
+      color: #fff;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-drop);
+      font-size: 13px;
+      line-height: 18px;
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+    }
+    .toast.is-visible { opacity: 1; transform: translateY(0); }
+    .toast .icon { color: #fff; margin-top: 1px; }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Responsive ─────────────────────────────────────────────────────── */
+    @media (max-width: 1380px) {
+      .kb-layout { grid-template-columns: 270px minmax(0, 1fr); }
+      .kb-aside { display: none; }
+    }
+    @media (max-width: 1040px) {
+      .shell { grid-template-columns: minmax(0, 1fr); }
+      .rail {
+        display: none;
+        position: fixed;
+        left: 0;
+        top: 56px;
+        width: 276px;
+        height: calc(100vh - 56px);
+      }
+      .rail.is-open { display: flex; }
+      .rail-scrim {
+        display: none;
+        position: fixed;
+        inset: 56px 0 0;
+        z-index: 55;
+        background: rgba(14, 15, 16, 0.32);
+      }
+      .rail-scrim.is-visible { display: block; }
+      .topbar__menu-btn { display: inline-grid; }
+      .main { padding: 20px 18px 56px; }
+      .kb-tree { position: static; max-height: none; }
+    }
+    @media (max-width: 760px) {
+      .topbar { gap: 10px; padding: 0 12px; }
+      .topbar__product, .topbar__search, .env-chip, .topbar__user-meta { display: none; }
+      .topbar__divider { display: none; }
+      .topbar__right { gap: 2px; }
+      .kb-layout { grid-template-columns: minmax(0, 1fr); }
+      .kb-article { padding: 22px 18px 26px; }
+      .page-head__row { flex-direction: column; gap: 12px; }
+      .page-head__actions { padding-top: 0; width: 100%; }
+      .page-head__title { font-size: 28px; line-height: 32px; }
+      .article-title { font-size: 26px; line-height: 31px; }
+      .article-summary { font-size: 15px; line-height: 22px; }
+      .flow { grid-template-columns: 1fr 1fr; }
+      .flow__node:nth-child(2)::after { display: none; }
+      .timeline li { grid-template-columns: 1fr; gap: 2px; }
+      .article-body h2 { font-size: 21px; line-height: 27px; }
+      .kb-toolbar { gap: 10px; }
+      .kb-search { max-width: none; }
+      .article-body code { white-space: normal; overflow-wrap: anywhere; }
+      .data-table th, .data-table td { padding: 8px 7px; }
+    }
+    @media (max-width: 480px) {
+      .topbar__user { display: none; }
+      .main { padding-inline: 12px; }
+      .kb-article { padding-inline: 15px; }
+      .flow { grid-template-columns: 1fr; }
+      .flow__node::after { display: none !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .topbar, .rail, .kb-tree, .kb-aside, .kb-toolbar, .page-head__actions, .view-tabs, .article-foot, .toast, .rail-scrim { display: none !important; }
+      .shell { display: block; }
+      .main { padding: 0; }
+      .kb-layout { display: block; }
+      .kb-article { border: 0; padding: 0; }
+      .article-body { max-width: none; }
+      .article-body h2 { break-after: avoid; }
+      .data-table { min-width: 0; }
+      .data-table tr { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12"/><path d="M4 10h12"/></symbol>
+    <symbol id="i-search" viewBox="0 0 20 20"><circle cx="8.6" cy="8.6" r="5.4"/><path d="m12.7 12.7 4 4"/></symbol>
+    <symbol id="i-help" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M8 8a2 2 0 1 1 3.1 1.7c-.7.5-1.1.9-1.1 1.8"/><circle cx="10" cy="14.3" r=".7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 20 20"><path d="M4 13.5h12l-1.2-1.7V8.2a4.8 4.8 0 0 0-9.6 0v3.6L4 13.5Z"/><path d="M8.2 16.2a1.9 1.9 0 0 0 3.6 0"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 20 20"><path d="M3.5 6h13M3.5 10h13M3.5 14h13"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 20 20"><path d="m5 7.5 5 5 5-5"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 20 20"><path d="m7.5 5 5 5-5 5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 20 20"><path d="M3 4.5h5.5A2 2 0 0 1 10 6.2V17a2 2 0 0 0-2-1.6H3z"/><path d="M17 4.5h-5.5A2 2 0 0 0 10 6.2V17a2 2 0 0 1 2-1.6h5z"/></symbol>
+    <symbol id="i-policy" viewBox="0 0 20 20"><rect x="3.5" y="2.5" width="13" height="15" rx="1.5"/><path d="M6.8 7h6.4M6.8 10h6.4M6.8 13h4"/></symbol>
+    <symbol id="i-users" viewBox="0 0 20 20"><circle cx="7" cy="7" r="2.6"/><path d="M2.6 16.2c0-2.5 2-4.2 4.4-4.2s4.4 1.7 4.4 4.2"/><circle cx="14" cy="7.5" r="2"/><path d="M12.8 12.2c2.6-.4 4.6 1.3 4.6 3.8"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 20 20"><path d="M3 7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4V7Z"/><path d="M10 5v10" stroke-dasharray="1.6 2"/></symbol>
+    <symbol id="i-news" viewBox="0 0 20 20"><rect x="3" y="4" width="14" height="13" rx="1.5"/><path d="M6 7.5h5M6 10.5h8M6 13.5h8"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 20 20"><path d="M3 17h14"/><path d="M6 14V8"/><path d="M10 14V4"/><path d="M14 14v-6"/></symbol>
+    <symbol id="i-box" viewBox="0 0 20 20"><path d="m10 2.5 6.5 3.7v7.6L10 17.5l-6.5-3.7V6.2L10 2.5Z"/><path d="m3.7 6.3 6.3 3.6 6.3-3.6M10 9.9v7.3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 20 20"><path d="m10 2.8 6.5 3.2L10 9.2 3.5 6 10 2.8Z"/><path d="m3.5 10 6.5 3.2 6.5-3.2"/><path d="m3.5 13.8 6.5 3.2 6.5-3.2"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 20 20"><rect x="3" y="3" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 20 20"><path d="M3 6h5M12 6h5M3 14h8M15 14h2"/><circle cx="10" cy="6" r="1.8"/><circle cx="13" cy="14" r="1.8"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 20 20"><path d="M4 10h12"/><path d="m11.5 5.5 5 4.5-5 4.5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 20 20"><path d="M3 3h6l8 8-6 6-8-8V3Z"/><circle cx="6.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><path d="M10 6.5V10l2.5 1.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 20 20"><path d="m4 10.5 4 4L16 5.5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 20 20"><path d="M10 3 17.5 16.5h-15L10 3Z"/><path d="M10 8v3.5"/><circle cx="10" cy="14" r=".7" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-print" viewBox="0 0 20 20"><path d="M6 7V3h8v4"/><rect x="3" y="7" width="14" height="7" rx="1.5"/><path d="M6 12h8v5H6z"/></symbol>
+    <symbol id="i-external" viewBox="0 0 20 20"><path d="M11 3.5h5.5V9"/><path d="m16.5 3.5-6.5 6.5"/><path d="M8 4.5H5a1.5 1.5 0 0 0-1.5 1.5v9A1.5 1.5 0 0 0 5 16.5h9a1.5 1.5 0 0 0 1.5-1.5v-3"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 20 20"><path d="M3 4.5h14l-5.5 6v5L8.5 17v-6.5L3 4.5Z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 20 20"><path d="m4.5 4.5 11 11M15.5 4.5l-11 11"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <button class="topbar__menu-btn" id="menu-btn" type="button" aria-label="Открыть меню">
+      <svg class="icon"><use href="#i-menu"/></svg>
+    </button>
+    <div class="topbar__brand">
+      <a href="#" aria-label="А-Страхование — на главную">
+        <img class="topbar__logo" src="assets/logo.png" alt="А-Страхование" />
+      </a>
+      <span class="topbar__divider"></span>
+      <span class="topbar__product">Бэкофис</span>
+    </div>
+    <button class="topbar__search" id="topbar-search" type="button" aria-label="Перейти к поиску по базе знаний">
+      <svg class="icon icon--sm"><use href="#i-search"/></svg>
+      <span>Поиск по базе знаний — кейсы, теги, статьи</span>
+      <kbd>⌘ K</kbd>
+    </button>
+    <div class="topbar__right">
+      <span class="env-chip"><span class="env-chip__dot"></span> PROD</span>
+      <button class="topbar__icon-btn" type="button" aria-label="Помощь" title="Помощь">
+        <svg class="icon"><use href="#i-help"/></svg>
+      </button>
+      <button class="topbar__icon-btn" type="button" aria-label="Уведомления" title="Уведомления">
+        <svg class="icon"><use href="#i-bell"/></svg>
+        <span class="topbar__badge">3</span>
+      </button>
+      <span class="topbar__divider"></span>
+      <button class="topbar__user" type="button" aria-label="Профиль пользователя">
+        <span class="avatar">АК</span>
+        <span class="topbar__user-meta">
+          <span class="topbar__user-name">Анна Ковальчук</span>
+          <span class="topbar__user-role">Администратор продукта</span>
+        </span>
+        <svg class="icon icon--sm"><use href="#i-chevron-down"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="rail" id="rail" aria-label="Основная навигация">
+      <div class="rail__top">
+        <div class="rail__create">
+          <button class="btn btn--primary btn--full" id="new-article" type="button">
+            <svg class="icon icon--sm"><use href="#i-plus"/></svg>
+            <span class="btn__label">Новая статья</span>
+            <svg class="icon icon--sm"><use href="#i-chevron-down"/></svg>
+          </button>
+        </div>
+        <nav class="rail__nav">
+          <div class="rail__group">
+            <div class="rail__group-title">Учёт</div>
+            <button class="rail__item" type="button">
+              <span class="rail__item-icon"><svg class="icon"><use href="#i-policy"/></svg></span>
+              <span class="rail__item-label">Полисы</span>
+              <span class="rail__item-badge">3 218</span>
+            </button>
+            <button class="rail__item" type="button">
+              <span class="rail__item-icon"><svg class="icon"><use href="#i-users"/></svg></span>
+              <span class="rail__item-label">Контрагенты</span>
+            </button>
+            <button class="rail__item" type="button">
+              <span class="rail__item-icon"><svg class="icon"><use href="#i-ticket"/></svg></span>
+              <span class="rail__item-label">Купоны</span>
+            </button>
+          </div>
+          <div class="rail__group">
+            <div class="rail__group-title">Контент</div>
+            <button class="rail__item" type="button">
+              <span class="rail__item-icon"><svg class="icon"><use href="#i-news"/></svg></span>
+              <span class="rail__item-label">Новости</span>
+            </button>
+            <button class="rail__item is-active" type="button" aria-current="page">
+              <span class="rail__item-icon"><svg class="icon"><use href="#i-book"/></svg></span>
+              <span class="rail__item-label">Инструкции</span>
+              <span class="rail__item-badge">48</span>
+            </button>
+          </div>
+          <div class="rail__group">
+            <div class="rail__group-title">Отчёты</div>
+            <button class="rail__item" type="button">
+              <span class="rail__item-icon"><svg class="icon"><use href="#i-chart"/></svg></span>
+              <span class="rail__item-label">Показатели</span>
+            </button>
+          </div>
+          <div class="rail__group">
+            <div class="rail__group-title">Справочники</div>
+            <button class="rail__item" type="button">
+              <span class="rail__item-icon"><svg class="icon"><use href="#i-box"/></svg></span>
+              <span class="rail__item-label">Продукты</span>
+            </button>
+            <button class="rail__item" type="button">
+              <span class="rail__item-icon"><svg class="icon"><use href="#i-layers"/></svg></span>
+              <span class="rail__item-label">Партнёры</span>
+            </button>
+            <button class="rail__item" type="button">
+              <span class="rail__item-icon"><svg class="icon"><use href="#i-grid"/></svg></span>
+              <span class="rail__item-label">Покрытия</span>
+            </button>
+          </div>
+          <div class="rail__group">
+            <div class="rail__group-title">Администрирование</div>
+            <button class="rail__item" type="button">
+              <span class="rail__item-icon"><svg class="icon"><use href="#i-users"/></svg></span>
+              <span class="rail__item-label">Пользователи</span>
+            </button>
+            <button class="rail__item" type="button">
+              <span class="rail__item-icon"><svg class="icon"><use href="#i-settings"/></svg></span>
+              <span class="rail__item-label">Группы и права</span>
+            </button>
+          </div>
+        </nav>
+      </div>
+      <div class="rail__bottom">
+        <button class="rail__item rail__item--muted" type="button">
+          <span class="rail__item-icon"><svg class="icon"><use href="#i-settings"/></svg></span>
+          <span class="rail__item-label">Настройки</span>
+        </button>
+        <button class="rail__item rail__item--muted" type="button">
+          <span class="rail__item-icon"><svg class="icon"><use href="#i-help"/></svg></span>
+          <span class="rail__item-label">Помощь</span>
+        </button>
+        <div class="rail__version">Сборка 2026.12.04 · v2.1 mock</div>
+      </div>
+    </aside>
+    <div class="rail-scrim" id="rail-scrim"></div>
+
+    <main class="main">
+      <div class="page">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+          <span class="breadcrumbs__item">Контент</span>
+          <span class="breadcrumbs__sep">/</span>
+          <span class="breadcrumbs__item">Инструкции</span>
+        </nav>
+
+        <header class="page-head">
+          <div class="page-head__row">
+            <div class="page-head__title-wrap">
+              <div class="page-head__eyebrow">База знаний</div>
+              <h1 class="page-head__title">Инструкции</h1>
+              <div class="page-head__meta">
+                <span><strong>48</strong> статей</span>
+                <span class="meta-sep"></span>
+                <span><strong>12</strong> кейсов</span>
+                <span class="meta-sep"></span>
+                <span class="muted">обновлено сегодня, 10:26</span>
+              </div>
+            </div>
+            <div class="page-head__actions">
+              <button class="btn btn--secondary" id="print-btn" type="button">
+                <svg class="icon icon--sm"><use href="#i-print"/></svg>
+                Печать
+              </button>
+              <button class="btn btn--primary" id="new-article-2" type="button">
+                <svg class="icon icon--sm"><use href="#i-plus"/></svg>
+                Новая статья
+              </button>
+            </div>
+          </div>
+          <div class="page-head__tabs">
+            <div class="view-tabs" role="tablist" aria-label="Статусы статей">
+              <button class="view-tab is-active" type="button" role="tab" aria-selected="true">Все статьи <span class="view-tab__count">48</span></button>
+              <button class="view-tab" type="button" role="tab">Мои <span class="view-tab__count">6</span></button>
+              <button class="view-tab" type="button" role="tab">Черновики <span class="view-tab__count">3</span></button>
+              <button class="view-tab" type="button" role="tab">На проверке <span class="view-tab__count">2</span></button>
+            </div>
+          </div>
+        </header>
+
+        <section class="kb-toolbar" aria-label="Поиск и фильтры по базе знаний">
+          <div class="kb-search">
+            <svg class="icon icon--sm"><use href="#i-search"/></svg>
+            <input id="kb-search" type="search" placeholder="Найти статью, кейс или тег" autocomplete="off" aria-label="Поиск по базе знаний" />
+            <button class="kb-search__clear" id="kb-clear" type="button" aria-label="Очистить поиск" hidden>
+              <svg class="icon icon--sm"><use href="#i-x"/></svg>
+            </button>
+          </div>
+          <div class="kb-tags" id="tag-filters" aria-label="Фильтр по тегам">
+            <button class="tag-filter is-active" type="button" data-tag="all">Все <span class="tag-filter__count">7</span></button>
+            <button class="tag-filter" type="button" data-tag="тарифы">Тарифы</button>
+            <button class="tag-filter" type="button" data-tag="покрытия">Покрытия</button>
+            <button class="tag-filter" type="button" data-tag="продукты">Продукты</button>
+            <button class="tag-filter" type="button" data-tag="продажи">Продажи</button>
+            <button class="tag-filter" type="button" data-tag="доступы">Доступы</button>
+            <button class="tag-filter" type="button" data-tag="релиз">Релиз</button>
+            <button class="tag-filter" type="button" data-tag="ошибки">Ошибки</button>
+          </div>
+        </section>
+
+        <div class="kb-layout">
+          <aside class="kb-tree" id="kb-tree" aria-label="Дерево статей">
+            <div class="kb-tree__head">
+              <span class="kb-tree__title">Дерево кейсов</span>
+              <span class="kb-tree__count" id="tree-count">7 статей в демо</span>
+            </div>
+
+            <div class="tree__branch">
+              <button class="tree__node tree__node--group" type="button" aria-expanded="true">
+                <svg class="icon icon--sm tree__chevron"><use href="#i-chevron-down"/></svg>
+                <span>Продажи и оформление</span>
+                <span class="tree__count">4</span>
+              </button>
+              <div class="tree__children">
+                <div class="tree__branch">
+                  <button class="tree__node tree__node--group" type="button" aria-expanded="true">
+                    <svg class="icon icon--sm tree__chevron"><use href="#i-chevron-down"/></svg>
+                    <span>Тарифы и покрытия</span>
+                    <span class="tree__count">3</span>
+                  </button>
+                  <div class="tree__children">
+                    <button class="tree__node tree__leaf is-active" type="button" data-article="tariff-setup">
+                      <span>Как настроить тарифы через админку</span>
+                      <span class="tree__dot"></span>
+                    </button>
+                    <button class="tree__node tree__leaf" type="button" data-article="tariff-not-visible">
+                      <span>Почему сотрудник не видит тариф</span>
+                    </button>
+                    <button class="tree__node tree__leaf" type="button" data-article="coverage-sums">
+                      <span>Страховые суммы и премии</span>
+                    </button>
+                  </div>
+                </div>
+                <button class="tree__node tree__leaf" type="button" data-article="client-sale-block">
+                  <span>Клиент есть, а продажа не проходит</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="tree__branch">
+              <button class="tree__node tree__node--group" type="button" aria-expanded="true">
+                <svg class="icon icon--sm tree__chevron"><use href="#i-chevron-down"/></svg>
+                <span>Продукты</span>
+                <span class="tree__count">2</span>
+              </button>
+              <div class="tree__children">
+                <button class="tree__node tree__leaf" type="button" data-article="product-visibility">
+                  <span>Почему продукт не виден в портале</span>
+                </button>
+                <button class="tree__node tree__leaf" type="button" data-article="release-checklist">
+                  <span>Чек-лист перед публикацией</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="tree__branch">
+              <button class="tree__node tree__node--group" type="button" aria-expanded="true">
+                <svg class="icon icon--sm tree__chevron"><use href="#i-chevron-down"/></svg>
+                <span>Доступы и роли</span>
+                <span class="tree__count">1</span>
+              </button>
+              <div class="tree__children">
+                <button class="tree__node tree__leaf" type="button" data-article="role-setup">
+                  <span>Роли, группы и видимость</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="tree__empty" id="tree-empty" hidden>
+              <strong>Ничего не найдено</strong>
+              Измените запрос или снимите фильтр по тегу.
+            </div>
+
+            <div class="tree__legend">
+              Статьи можно группировать по кейсам, а не по отделам. Одна статья может
+              входить в несколько тегов и быть связанной с другими кейсами.
+            </div>
+          </aside>
+
+          <article class="kb-article" id="kb-article" aria-live="polite">
+            <div class="article-kicker" id="article-kicker">
+              <span>Кейс</span><span class="article-kicker__sep"></span><span>Тарифы и покрытия</span>
+            </div>
+            <h1 class="article-title" id="article-title">Как настроить тарифы через админку</h1>
+            <p class="article-summary" id="article-summary"></p>
+            <div class="article-meta" id="article-meta"></div>
+            <div class="article-tags" id="article-tags"></div>
+            <div class="article-divider"></div>
+            <div class="article-body" id="article-body"></div>
+            <div class="article-foot">
+              <span class="article-foot__label">Статья была полезной?</span>
+              <div class="article-foot__actions">
+                <button class="btn btn--secondary btn--sm" type="button" data-feedback="yes">
+                  <svg class="icon icon--sm"><use href="#i-check"/></svg>
+                  Да
+                </button>
+                <button class="btn btn--secondary btn--sm" type="button" data-feedback="no">
+                  <svg class="icon icon--sm"><use href="#i-alert"/></svg>
+                  Нет
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <aside class="kb-aside" aria-label="Содержание и связанные статьи">
+            <div class="aside-card">
+              <div class="aside-card__title">На этой странице</div>
+              <nav class="toc" id="toc" aria-label="Содержание статьи"></nav>
+            </div>
+            <div class="aside-card">
+              <div class="aside-card__title">Теги</div>
+              <div class="aside-tags" id="aside-tags"></div>
+            </div>
+            <div class="aside-card">
+              <div class="aside-card__title">Связанные статьи</div>
+              <nav class="related" id="related" aria-label="Связанные статьи"></nav>
+            </div>
+            <div class="aside-card help-card">
+              <div class="aside-card__title">Не нашли ответ?</div>
+              <p>Напишите в поддержку продукта — приложите код продукта, покрытия и скриншот экрана.</p>
+              <button class="btn btn--secondary btn--sm" type="button">
+                <svg class="icon icon--sm"><use href="#i-external"/></svg>
+                Написать в поддержку
+              </button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg class="icon icon--sm"><use href="#i-check"/></svg>
+    <span id="toast-text">Готово</span>
+  </div>
+
+  <script>
+    const articles = {
+      'tariff-setup': {
+        kicker: 'Кейс',
+        category: 'Тарифы и покрытия',
+        title: 'Как настроить тарифы через админку',
+        summary: 'Пошаговая настройка страховых сумм и тарифной строки для продукта «Страхование банковского счёта». Инструкция для администратора продукта: от покрытия до проверки премии на dev и prod.',
+        tags: ['тарифы', 'покрытия', 'продукты', 'релиз'],
+        author: 'Слава Терентьев',
+        updated: '04.12.2026',
+        read: '8 мин',
+        status: 'Опубликовано',
+        body: `
+          <div class="lead">
+            <div class="lead__label">Коротко</div>
+            <p>После перехода с фронтенд-хардкода на админку фронт берёт список страховых сумм из поля покрытия <code>coverage_sums</code>. Если в админке список неполный или тарифная строка не покрывает нужный диапазон, менеджер видит не тот набор сумм и не может оформить продажу.</p>
+            <p><strong>Главное:</strong> источник истины теперь админка. Хардкод на фронте остался только как fallback и больше не должен определять продуктовую сетку.</p>
+          </div>
+
+          <h2 id="what-fixed">Что было исправлено</h2>
+          <p>В мае 2026 года у Private-покрытия <code>SSAP_V1_UNAUTHORIZED_DEBITS</code> список сумм был неполным: в истории действий видны только значения 1 000–5 000. Полного ряда до 100 000 там не было, поэтому после миграции «Прайвет» получил урезанную сетку.</p>
+          <ul class="timeline">
+            <li><time>23.05.2026</time><div><strong>coverage_sums</strong> было <code>NULL</code> → добавили <code>[1000, 2000, 3000, 5000]</code>.</div></li>
+            <li><time>29.05.2026</time><div><strong>coverage_sums</strong> изменили на <code>[2000, 3000, 5000]</code>. Больше изменений не было.</div></li>
+            <li><time>04.12.2026</time><div>Добавили полный ряд <strong>2 000–100 000</strong>, проверили расчёт на dev и перенесли на prod.</div></li>
+          </ul>
+          <div class="callout">
+            <div class="callout__label">Причина</div>
+            <p>Не ошибка учётной записи менеджера, а неполные данные тарифной матрицы после отказа от фронтенд-хардкода. Исправлять нужно покрытие и тарифную строку, а не карточку пользователя.</p>
+          </div>
+
+          <h2 id="model">Как устроена тарифная модель</h2>
+          <div class="flow">
+            <div class="flow__node"><span class="flow__label">1</span><strong>Продукт</strong><span>видимость: партнёры, канал, блокировка, даты</span></div>
+            <div class="flow__node"><span class="flow__label">2</span><strong>Программа</strong><span>версия продукта и набор покрытий</span></div>
+            <div class="flow__node"><span class="flow__label">3</span><strong>Покрытие</strong><span>код, территория и <code>coverage_sums</code></span></div>
+            <div class="flow__node"><span class="flow__label">4</span><strong>Принадлежность</strong><span>кто продаёт, на какой срок и по какой ставке</span></div>
+          </div>
+          <p><strong>Продукт</strong> отвечает за то, видит ли менеджер карточку вообще. <strong>Покрытие</strong> — за список сумм в выпадающем списке. <strong>Принадлежность</strong> (<code>t_nsi_product_own</code>) — за то, какая ставка применяется к подразделению, на какой период и в каких границах суммы.</p>
+          <div class="inline-note">
+            <svg class="icon icon--sm"><use href="#i-alert"/></svg>
+            <div><strong>Не путайте уровни.</strong> Если продукт не виден совсем — это <code>partner_ids</code> и канал. Если продукт виден, но сумм нет — это <code>coverage_sums</code>. Если суммы есть, но премия не считается — это тарифная строка.</div>
+          </div>
+
+          <h2 id="steps">Настройка шаг за шагом</h2>
+
+          <div class="step">
+            <div class="step__num">01</div>
+            <div class="step__body">
+              <div class="step__title">Проверьте продукт</div>
+              <p><strong>Словари → Продукты</strong> → найдите продукт по id или названию (в кейсе — <code>187450</code>) → откройте карточку.</p>
+              <ul>
+                <li><strong>Заблокировано?</strong> — должно быть «Нет».</li>
+                <li><strong>Дата начала / Дата окончания</strong> — срок действия должен включать сегодня.</li>
+                <li><strong>Каналы продаж</strong> — должен быть канал фронта <code>CHANNEL_FRONT</code>.</li>
+                <li><strong>Партнёры</strong> — должно быть подразделение <code>Прайвет</code>. Добавляйте подразделение, а не конкретного менеджера: список партнёров содержит только классы type 0/1.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step__num">02</div>
+            <div class="step__body">
+              <div class="step__title">Дойдите до нужного покрытия</div>
+              <p>В карточке продукта откройте вкладку <strong>«Программа страхования»</strong> → нужную программу → вкладку <strong>«Страхованые покрытия»</strong> (так подписано в админке) → покрытие.</p>
+              <p>Убедитесь, что открыто именно Private-покрытие <code>SSAP_V1_UNAUTHORIZED_DEBITS</code>, а не <code>AI_V1_UNAUTHORIZED_DEBITS</code>.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step__num">03</div>
+            <div class="step__body">
+              <div class="step__title">Заполните страховые суммы</div>
+              <p>На вкладке покрытия <strong>«Общая информация»</strong> найдите поле <strong>«Страховые суммы для отображения во фронте»</strong>.</p>
+              <ul>
+                <li>Вводите суммы по одной, нажимая Enter после каждой.</li>
+                <li>Пробелы внутри числа допустимы (<code>80 000</code>), запятые как разделитель — нет.</li>
+                <li>Порядок — по возрастанию.</li>
+              </ul>
+              <p>Для Private полный список:</p>
+              <div class="value-list">
+                <code>2 000</code><code>5 000</code><code>10 000</code><code>20 000</code><code>30 000</code><code>40 000</code><code>50 000</code><code>60 000</code><code>70 000</code><code>80 000</code><code>90 000</code><code>100 000</code>
+              </div>
+              <p>Для не-Private (<code>AI</code>) список короче: <code>2 000</code>, <code>5 000</code>, <code>10 000</code>.</p>
+              <div class="callout callout--warning">
+                <div class="callout__label">Осторожно</div>
+                <p><code>coverage_sums</code> общий для покрытия. Если одно покрытие используют несколько подразделений, изменение затронет всех. Для разных списков нужны разные покрытия.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step__num">04</div>
+            <div class="step__body">
+              <div class="step__title">Заполните тарифную строку</div>
+              <p>На вкладке покрытия <strong>«Принадлежность»</strong> откройте существующую строку для <code>Прайвета</code> или нажмите <strong>«Добавить»</strong>.</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Поле</th><th>Значение</th></tr></thead>
+                  <tbody>
+                    <tr><td class="strong">Агент</td><td>подразделение <code>Прайвет</code>, не конкретный менеджер</td></tr>
+                    <tr><td class="strong">Дата начала</td><td>начало действия тарифа, например <code>01.01.2026</code></td></tr>
+                    <tr><td class="strong">Дата окончания</td><td><code>31.12.2099</code> или другой срок ≥ сегодня</td></tr>
+                    <tr><td class="strong">Корректирующий коэффициент</td><td><code>1</code>, если нет специальной корректировки</td></tr>
+                    <tr><td class="strong">Минимальная страховая сумма</td><td><code>2 000</code></td></tr>
+                    <tr><td class="strong">Максимальная страховая сумма</td><td><code>100 000</code> — иначе суммы выше 10 000 не посчитаются</td></tr>
+                    <tr><td class="strong">Заполнение страховой суммы</td><td><code>из списка</code> (0), если используем <code>coverage_sums</code></td></tr>
+                    <tr><td class="strong">Тариф</td><td><code>0.015</code> — это 1,5 % в долях, не <code>1.5</code></td></tr>
+                    <tr><td class="strong">Валюта премии / суммы</td><td><code>BYN</code> или валюта продукта</td></tr>
+                    <tr><td class="strong">Период оплаты</td><td>по правилам продукта: 0 — единовременно, 1 — год, 2 — полгода, 4 — квартал, 12 — месяц. Это не срок страхования</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Не создавайте вторую строку на тот же <code>Агент</code> + покрытие + пересекающиеся даты. Лучше отредактировать существующую.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step__num">05</div>
+            <div class="step__body">
+              <div class="step__title">Проверьте расчёт на dev</div>
+              <p>Откройте dev-стенд, маршрут <code>/policies/create?code=187450</code> (id подставьте свой), выберите Private-сотрудника. В списке сумм должно быть все 12 значений.</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Сумма</th><th class="num">Срок</th><th class="num">Ожидаемая премия</th></tr></thead>
+                  <tbody>
+                    <tr><td class="num">2 000</td><td class="num">1 год</td><td class="num">30</td></tr>
+                    <tr><td class="num">10 000</td><td class="num">1 год</td><td class="num">150</td></tr>
+                    <tr><td class="num">80 000</td><td class="num">1 год</td><td class="num strong">1 200</td></tr>
+                    <tr><td class="num">100 000</td><td class="num">3 года</td><td class="num">4 500</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Если премия не сходится: проверьте <code>tariff</code>, <code>sum_assured_max</code>, даты, <code>Агента</code> и кэш фронта.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step__num">06</div>
+            <div class="step__body">
+              <div class="step__title">Перенесите на prod</div>
+              <p>Повторите значения на prod или примените согласованный перенос. После сохранения — жёсткая перезагрузка у сотрудника (Ctrl+F5), при необходимости повторный вход.</p>
+              <p>Проверьте тот же расчёт <strong>80 000 / 1 год = 1 200</strong> и журнал <strong>«Протоколирование действий»</strong>: в нём должны быть видны изменения <code>coverage_sums</code> и тарифной строки.</p>
+            </div>
+          </div>
+
+          <h2 id="formula">Формула и контрольные примеры</h2>
+          <div class="formula">Премия = Страховая сумма <span>×</span> 0,015 <span>×</span> Срок (лет) <span>×</span> Коэффициент</div>
+          <p>Пример: <code>80 000 × 0,015 × 1 × 1 = 1 200</code>.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Сумма</th><th class="num">1 год</th><th class="num">2 года</th><th class="num">3 года</th></tr></thead>
+              <tbody>
+                <tr><td class="num">2 000</td><td class="num">30</td><td class="num">60</td><td class="num">90</td></tr>
+                <tr><td class="num">5 000</td><td class="num">75</td><td class="num">150</td><td class="num">225</td></tr>
+                <tr><td class="num">10 000</td><td class="num">150</td><td class="num">300</td><td class="num">450</td></tr>
+                <tr><td class="num">20 000</td><td class="num">300</td><td class="num">600</td><td class="num">900</td></tr>
+                <tr><td class="num">30 000</td><td class="num">450</td><td class="num">900</td><td class="num">1 350</td></tr>
+                <tr><td class="num">40 000</td><td class="num">600</td><td class="num">1 200</td><td class="num">1 800</td></tr>
+                <tr><td class="num">50 000</td><td class="num">750</td><td class="num">1 500</td><td class="num">2 250</td></tr>
+                <tr><td class="num">60 000</td><td class="num">900</td><td class="num">1 800</td><td class="num">2 700</td></tr>
+                <tr><td class="num">70 000</td><td class="num">1 050</td><td class="num">2 100</td><td class="num">3 150</td></tr>
+                <tr><td class="num">80 000</td><td class="num">1 200</td><td class="num">2 400</td><td class="num">3 600</td></tr>
+                <tr><td class="num">90 000</td><td class="num">1 350</td><td class="num">2 700</td><td class="num">4 050</td></tr>
+                <tr><td class="num">100 000</td><td class="num">1 500</td><td class="num">3 000</td><td class="num">4 500</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="errors">Типовые ошибки</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Симптом</th><th>Причина и что сделать</th></tr></thead>
+              <tbody>
+                <tr><td class="strong">У Private только 2 000 / 5 000 / 10 000</td><td><strong>Причина:</strong> правится не то покрытие (AI вместо SSAP) или список неполный.<br /><strong>Что сделать:</strong> открыть <code>SSAP_V1_UNAUTHORIZED_DEBITS</code> и заполнить полный список.</td></tr>
+                <tr><td class="strong">Суммы видны, премия не считается</td><td><strong>Причина:</strong> <code>sum_assured_max</code> меньше суммы; <code>tariff</code> или <code>koef</code> = 0; истёк <code>date_end</code>.<br /><strong>Что сделать:</strong> расширить max, проверить ставку и даты.</td></tr>
+                <tr><td class="strong">Премия в 100 раз больше</td><td><strong>Причина:</strong> в «Тариф» ввели <code>1.5</code> вместо <code>0.015</code>.<br /><strong>Что сделать:</strong> исправить на <code>0.015</code>.</td></tr>
+                <tr><td class="strong">Тариф видит только один сотрудник</td><td><strong>Причина:</strong> строка привязана к менеджеру (type 2), а не к подразделению.<br /><strong>Что сделать:</strong> перепривязать на <code>Агент = подразделение</code>.</td></tr>
+                <tr><td class="strong">Продукт вообще не виден</td><td><strong>Причина:</strong> в продукте нет подразделения в «Партнёрах», нет канала фронта, стоит блокировка.<br /><strong>Что сделать:</strong> проверить карточку продукта.</td></tr>
+                <tr><td class="strong">Изменили на dev, на prod по-старому</td><td><strong>Причина:</strong> не выполнен перенос или кэш.<br /><strong>Что сделать:</strong> повторить на prod, жёсткая перезагрузка.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 id="checklist">Чек-лист</h2>
+          <ul class="checklist">
+            <li>Продукт не заблокирован, даты активны.</li>
+            <li>В «Партнёрах» продукта есть подразделение <code>Прайвет</code>.</li>
+            <li>В «Каналах продаж» есть фронт-канал.</li>
+            <li>Открыто правильное покрытие <code>SSAP_V1_UNAUTHORIZED_DEBITS</code>.</li>
+            <li><code>coverage_sums</code> содержит полный список 2 000–100 000.</li>
+            <li>Тарифная строка: <code>Агент = Прайвет</code>, даты активны, <code>min = 2 000</code>, <code>max = 100 000</code>.</li>
+            <li><code>Тариф = 0.015</code>, <code>koef = 1</code>, валюты заполнены.</li>
+            <li>На dev 80 000 / 1 год = 1 200; 100 000 / 3 года = 4 500.</li>
+            <li>На prod проверено после деплоя, в журнале видны изменения.</li>
+          </ul>
+
+          <h2 id="history">Где смотреть историю</h2>
+          <p>В гриде продукта или покрытия откройте <strong>«Протоколирование действий»</strong>. Там видно, кто и когда менял <code>coverage_sums</code>, <code>territory</code>, <code>name</code> и другие поля. Это основной способ доказать, что настройка применена, и откатить изменение при ошибке.</p>
+        `
+      },
+
+      'tariff-not-visible': {
+        kicker: 'Кейс',
+        category: 'Тарифы и покрытия',
+        title: 'Почему сотрудник не видит тариф',
+        summary: 'Быстрая диагностика: продукт не виден совсем, продукт виден без сумм или суммы есть, но премия не считается. Три разных уровня — три разных исправления.',
+        tags: ['тарифы', 'доступы', 'ошибки'],
+        author: 'Слава Терентьев',
+        updated: '04.12.2026',
+        read: '4 мин',
+        status: 'Опубликовано',
+        body: `
+          <div class="lead">
+            <div class="lead__label">Коротко</div>
+            <p>Не начинайте с перепривязки пользователя. Сначала определите, на каком уровне пропал тариф: продукт, покрытие или тарифная строка. Симптом «не вижу тарифы» одинаковый, а исправления разные.</p>
+          </div>
+          <h2 id="level">Определите уровень</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Что видит сотрудник</th><th>Где искать</th></tr></thead>
+              <tbody>
+                <tr><td>Нет карточки продукта в списке</td><td><code>partner_ids</code>, <code>channel</code>, <code>sign_block</code>, даты продукта</td></tr>
+                <tr><td>Карточка есть, но нет нужных сумм</td><td><code>coverage_sums</code> у покрытия</td></tr>
+                <tr><td>Суммы есть, но премия не считается</td><td>Тарифная строка: <code>class_id</code>, даты, min/max, <code>tariff</code>, <code>koef</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="check">Проверка по шагам</h2>
+          <ol>
+            <li>Проверьте, что сотрудник привязан к ожидаемому подразделению: <code>agent.tias_parent</code>.</li>
+            <li>Проверьте <code>partner_ids</code> продукта: там должно быть подразделение сотрудника или его предок.</li>
+            <li>Проверьте канал <code>CHANNEL_FRONT</code> и <code>sign_block = 0</code>.</li>
+            <li>Проверьте <code>coverage_sums</code> у нужного покрытия, а не у соседнего.</li>
+            <li>Проверьте тарифную строку: она должна быть на подразделении, а не на менеджере; даты — активны; <code>max</code> — не меньше суммы.</li>
+          </ol>
+          <div class="callout callout--warning">
+            <div class="callout__label">Частая ловушка</div>
+            <p>Соседняя ветка дерева не видна никогда: портал смотрит только вверх по цепочке предков. Если тариф «у другого подразделения» — его нужно явно добавить в <code>partner_ids</code> ветки сотрудника.</p>
+          </div>
+        `
+      },
+
+      'coverage-sums': {
+        kicker: 'Кейс',
+        category: 'Тарифы и покрытия',
+        title: 'Страховые суммы и премии',
+        summary: 'Как связаны coverage_sums, выпадающий список на фронте и тарифная строка. Что менять, если нужен новый диапазон сумм.',
+        tags: ['тарифы', 'покрытия'],
+        author: 'Слава Терентьев',
+        updated: '04.12.2026',
+        read: '3 мин',
+        status: 'Опубликовано',
+        body: `
+          <div class="lead">
+            <div class="lead__label">Коротко</div>
+            <p><code>coverage_sums</code> отвечает только за то, какие суммы видит менеджер. Саму премию считает тарифная строка. Поэтому «добавить сумму» — это два действия, а не одно.</p>
+          </div>
+          <h2 id="flow">Откуда фронт берёт суммы</h2>
+          <p>Фронт запрашивает <code>/api/v1/search/product</code>, получает <code>coverages[].coverage_sums</code> и показывает их в выпадающем списке. Захардкоженные массивы остались только fallback, если API вернул пусто.</p>
+          <div class="formula">coverage_sums <span>→</span> список сумм на фронте <span>→</span> расчёт по тарифной строке</div>
+          <h2 id="change">Что менять</h2>
+          <ul>
+            <li><strong>Новая сумма в списке:</strong> добавьте её в <code>coverage_sums</code> покрытия.</li>
+            <li><strong>Сумма есть, но не считается:</strong> расширьте <code>sum_assured_min/max</code> тарифной строки.</li>
+            <li><strong>Нужна другая ставка:</strong> измените <code>tariff</code> (например, <code>0.015</code> для 1,5 %).</li>
+            <li><strong>Нужны разные списки для подразделений:</strong> заведите разные покрытия, потому что <code>coverage_sums</code> общий.</li>
+          </ul>
+          <div class="callout">
+            <div class="callout__label">Правило</div>
+            <p>Список сумм — это продуктовая витрина. Тарифная строка — это право продажи и расчёт. Одно без другого не работает.</p>
+          </div>
+        `
+      },
+
+      'product-visibility': {
+        kicker: 'Кейс',
+        category: 'Продукты',
+        title: 'Почему продукт не виден в портале',
+        summary: 'Видимость продукта определяется не ролью, а привязкой к подразделению и каналу. Разбираем partner_ids и алгоритм ближайшего предка.',
+        tags: ['продукты', 'доступы'],
+        author: 'Слава Терентьев',
+        updated: '04.12.2026',
+        read: '5 мин',
+        status: 'Опубликовано',
+        body: `
+          <div class="lead">
+            <div class="lead__label">Коротко</div>
+            <p>Роль <code>SALES</code> и группы не участвуют в выдаче продуктов. Портал берёт класс сотрудника, идёт вверх по предкам и ищет ближайший узел, у которого есть хотя бы один продукт в <code>partner_ids</code>.</p>
+          </div>
+          <h2 id="algorithm">Как портал выбирает продукты</h2>
+          <ol>
+            <li>Находит <code>user_profile.agent_id</code>.</li>
+            <li>Строит цепочку предков до корня.</li>
+            <li>Выбирает ближайший узел, у которого есть продукт с каналом <code>CHANNEL_FRONT</code> и без блокировки.</li>
+            <li>Показывает только продукты, привязанные к этому узлу.</li>
+          </ol>
+          <div class="callout callout--warning">
+            <div class="callout__label">Следствие</div>
+            <p>Если у «Прайвета» есть свой продукт, он перекрывает продукты родительского подразделения. А продукты соседней ветки не видны никогда — только вверх по своей цепочке.</p>
+          </div>
+          <h2 id="check">Что проверить</h2>
+          <ul>
+            <li><code>partner_ids</code> продукта: есть ли там подразделение сотрудника или его предок.</li>
+            <li><code>channel</code>: есть ли <code>CHANNEL_FRONT</code>.</li>
+            <li><code>sign_block</code>: продукт не заблокирован.</li>
+            <li>Нет ли более близкого узла с другим продуктом, который перекрывает родительский набор.</li>
+          </ul>
+        `
+      },
+
+      'client-sale-block': {
+        kicker: 'Кейс',
+        category: 'Оформление полиса',
+        title: 'Клиент есть, а продажа не проходит',
+        summary: 'Тариф может быть виден, но продажа блокируется клиентом, суммой или комплаенсом. Четыре причины, которые стоит проверить до изменения тарифов.',
+        tags: ['продажи', 'ошибки'],
+        author: 'Слава Терентьев',
+        updated: '04.12.2026',
+        read: '4 мин',
+        status: 'Опубликовано',
+        body: `
+          <div class="lead">
+            <div class="lead__label">Коротко</div>
+            <p>«Не может сделать продажу» — не всегда «не видит тариф». Если карточка и суммы на месте, проблема может быть в клиенте, сумме или комплаенсе.</p>
+          </div>
+          <h2 id="reasons">Четыре причины</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Причина</th><th>Как проявляется</th></tr></thead>
+              <tbody>
+                <tr><td>Клиент в комплаенсе</td><td>Поиск клиента возвращает «Продажа полиса запрещена»</td></tr>
+                <tr><td>Сумма вне диапазона</td><td>Сумма есть в списке, но премия не считается: <code>max</code> меньше суммы</td></tr>
+                <tr><td>Клиент из другой ветки</td><td>Клиент найден, но привязка к другому подразделению/партнёру</td></tr>
+                <tr><td>Нет активного тарифа</td><td>Тарифная строка истекла или висит на другом <code>class_id</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="what">Что проверить</h2>
+          <ol>
+            <li>Ответ поиска клиента и наличие <code>compliance_data</code>.</li>
+            <li>Сумму и срок относительно <code>sum_assured_min/max</code>.</li>
+            <li>Подразделение клиента и подразделение сотрудника.</li>
+            <li>Даты и <code>class_id</code> тарифной строки.</li>
+          </ol>
+        `
+      },
+
+      'release-checklist': {
+        kicker: 'Чек-лист',
+        category: 'Продукты',
+        title: 'Чек-лист перед публикацией тарифов',
+        summary: 'Короткий список проверок перед переносом тарифной сетки на prod: продукт, покрытие, суммы, строка, расчёт и история.',
+        tags: ['релиз', 'тарифы'],
+        author: 'Слава Терентьев',
+        updated: '04.12.2026',
+        read: '2 мин',
+        status: 'Опубликовано',
+        body: `
+          <div class="lead">
+            <div class="lead__label">Перед публикацией</div>
+            <p>Пройдите чек-лист на dev. Если хотя бы один пункт не выполнен — на prod не переносите.</p>
+          </div>
+          <h2 id="checklist">Чек-лист</h2>
+          <ul class="checklist">
+            <li>Продукт не заблокирован, даты активны.</li>
+            <li>В «Партнёрах» есть нужное подразделение.</li>
+            <li>В «Каналах продаж» есть <code>CHANNEL_FRONT</code>.</li>
+            <li>Открыто правильное покрытие, а не соседнее.</li>
+            <li><code>coverage_sums</code> содержит полный согласованный список.</li>
+            <li>Тарифная строка на подразделении, даты активны.</li>
+            <li><code>min/max</code> покрывают весь список сумм.</li>
+            <li><code>tariff</code> и <code>koef</code> заполнены, премия сходится на 2–3 примерах.</li>
+            <li>На prod выполнена жёсткая перезагрузка и проверен расчёт.</li>
+            <li>В «Протоколировании действий» видны изменения.</li>
+          </ul>
+          <h2 id="after">После публикации</h2>
+          <p>Попросите сотрудника подтвердить, что список сумм и продажа работают. Если нет — вернитесь к уровню «продукт / покрытие / строка» и не меняйте учётку без доказательств.</p>
+        `
+      },
+
+      'role-setup': {
+        kicker: 'Кейс',
+        category: 'Доступы и роли',
+        title: 'Роли, группы и видимость продуктов',
+        summary: 'Почему роль SALES не гарантирует видимость тарифов и какие привязки действительно управляют выдачей.',
+        tags: ['доступы', 'продукты'],
+        author: 'Слава Терентьев',
+        updated: '04.12.2026',
+        read: '3 мин',
+        status: 'Опубликовано',
+        body: `
+          <div class="lead">
+            <div class="lead__label">Коротко</div>
+            <p>Роль и группы влияют на доступ к разделам, но не на список продуктов. За продукты отвечают класс сотрудника и <code>partner_ids</code> продукта.</p>
+          </div>
+          <h2 id="roles">Что на что влияет</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Что</th><th>На что влияет</th></tr></thead>
+              <tbody>
+                <tr><td>Группа / роль</td><td>Доступ к экранам и действиям</td></tr>
+                <tr><td><code>user_profile.agent_id</code></td><td>Цепочка подразделений для продуктов</td></tr>
+                <tr><td><code>NsiProduct.partner_ids</code></td><td>Какие подразделения видят продукт</td></tr>
+                <tr><td><code>NsiProductOwn.class_id</code></td><td>Кто и по какой ставке продаёт</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h2 id="important">Что важно</h2>
+          <p>Если сотрудник в правильной группе, но не видит продукт, проверяйте не группу, а <code>agent_id</code> и <code>partner_ids</code>. Если продукт виден, но тариф не применяется — проверяйте <code>class_id</code> тарифной строки.</p>
+        `
+      }
+    };
+
+    const tree = document.getElementById('kb-tree');
+    const articleTitle = document.getElementById('article-title');
+    const articleKicker = document.getElementById('article-kicker');
+    const articleSummary = document.getElementById('article-summary');
+    const articleMeta = document.getElementById('article-meta');
+    const articleTags = document.getElementById('article-tags');
+    const articleBody = document.getElementById('article-body');
+    const toc = document.getElementById('toc');
+    const asideTags = document.getElementById('aside-tags');
+    const related = document.getElementById('related');
+    const searchInput = document.getElementById('kb-search');
+    const searchClear = document.getElementById('kb-clear');
+    const tagFilters = document.getElementById('tag-filters');
+    const treeEmpty = document.getElementById('tree-empty');
+    const treeCount = document.getElementById('tree-count');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toast-text');
+
+    let activeTag = 'all';
+    let query = '';
+
+    function updateTagCounts() {
+      document.querySelectorAll('.tag-filter[data-tag]').forEach((button) => {
+        const tag = button.dataset.tag;
+        const count = tag === 'all'
+          ? Object.keys(articles).length
+          : Object.values(articles).filter((item) => item.tags.includes(tag)).length;
+        let counter = button.querySelector('.tag-filter__count');
+        if (!counter) {
+          counter = document.createElement('span');
+          counter.className = 'tag-filter__count';
+          button.append(counter);
+        }
+        counter.textContent = count;
+      });
+    }
+
+    function tagChip(tag, label) {
+      return `<button class="tag" type="button" data-tag-link="${tag}">${label || tag}</button>`;
+    }
+
+    function showToast(text) {
+      toastText.textContent = text;
+      toast.classList.add('is-visible');
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => toast.classList.remove('is-visible'), 2600);
+    }
+
+    function buildToc() {
+      const headings = [...articleBody.querySelectorAll('h2')];
+      toc.innerHTML = headings.map((heading, index) => {
+        if (!heading.id) heading.id = `section-${index}`;
+        return `<a href="#${heading.id}" data-toc="${heading.id}">${heading.textContent}</a>`;
+      }).join('');
+      updateToc();
+    }
+
+    function updateToc() {
+      const headings = [...articleBody.querySelectorAll('h2')];
+      if (!headings.length) return;
+      let current = headings[0].id;
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top <= 160) current = heading.id;
+      }
+      toc.querySelectorAll('a').forEach((link) => {
+        link.classList.toggle('is-active', link.dataset.toc === current);
+      });
+    }
+
+    function renderRelated(currentId) {
+      const current = articles[currentId];
+      const items = Object.entries(articles)
+        .filter(([id, item]) => id !== currentId && item.tags.some((tag) => current.tags.includes(tag)))
+        .slice(0, 3);
+      related.innerHTML = items.map(([id, item]) => `
+        <a href="#${id}" data-related="${id}">
+          ${item.title}
+          <span>${item.category}</span>
+        </a>
+      `).join('');
+    }
+
+    function renderArticle(id, updateHash = true) {
+      const article = articles[id] || articles['tariff-setup'];
+      const actualId = articles[id] ? id : 'tariff-setup';
+      articleKicker.innerHTML = `<span>${article.kicker}</span><span class="article-kicker__sep"></span><span>${article.category}</span>`;
+      articleTitle.textContent = article.title;
+      articleSummary.textContent = article.summary;
+      articleMeta.innerHTML = `
+        <span>Автор: <strong>${article.author}</strong></span>
+        <span class="meta-sep"></span>
+        <span>Обновлено <strong>${article.updated}</strong></span>
+        <span class="meta-sep"></span>
+        <span><strong>${article.read}</strong> чтения</span>
+        <span class="meta-sep"></span>
+        <span>${article.status}</span>
+      `;
+      articleTags.innerHTML = article.tags.map((tag) => tagChip(tag)).join('');
+      articleBody.innerHTML = article.body;
+      asideTags.innerHTML = article.tags.map((tag) => tagChip(tag)).join('');
+      buildToc();
+      renderRelated(actualId);
+
+      tree.querySelectorAll('[data-article]').forEach((node) => {
+        const isActive = node.dataset.article === actualId;
+        node.classList.toggle('is-active', isActive);
+        if (isActive) node.setAttribute('aria-current', 'page');
+        else node.removeAttribute('aria-current');
+      });
+
+      if (updateHash) {
+        history.replaceState(null, '', `#${actualId}`);
+        document.getElementById('kb-article').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      document.title = `${article.title} — Инструкции · А-Страхование`;
+    }
+
+    function applyFilters() {
+      const leaves = [...tree.querySelectorAll('[data-article]')];
+      leaves.forEach((leaf) => {
+        const article = articles[leaf.dataset.article];
+        if (!article) return;
+        const haystack = `${article.title} ${article.summary} ${article.tags.join(' ')}`.toLowerCase();
+        const matchesQuery = !query || haystack.includes(query);
+        const matchesTag = activeTag === 'all' || article.tags.includes(activeTag);
+        leaf.hidden = !(matchesQuery && matchesTag);
+      });
+
+      const branches = [...tree.querySelectorAll('.tree__branch')];
+      branches.reverse().forEach((branch) => {
+        const visibleLeaves = [...branch.querySelectorAll('[data-article]')].filter((leaf) => !leaf.hidden);
+        branch.hidden = visibleLeaves.length === 0;
+        if (query) {
+          branch.classList.remove('is-collapsed');
+          const toggle = branch.querySelector(':scope > .tree__node--group');
+          if (toggle) toggle.setAttribute('aria-expanded', 'true');
+        }
+      });
+
+      const visible = leaves.filter((leaf) => !leaf.hidden).length;
+      treeEmpty.hidden = visible !== 0;
+      treeCount.textContent = `${visible} ${visible === 1 ? 'статья' : visible >= 2 && visible <= 4 ? 'статьи' : 'статей'}`;
+    }
+
+    function setTag(tag) {
+      activeTag = tag;
+      tagFilters.querySelectorAll('[data-tag]').forEach((button) => {
+        const isActive = button.dataset.tag === tag;
+        button.classList.toggle('is-active', isActive);
+        button.setAttribute('aria-pressed', String(isActive));
+      });
+      applyFilters();
+    }
+
+    tree.addEventListener('click', (event) => {
+      const group = event.target.closest('.tree__node--group');
+      if (group) {
+        const branch = group.closest('.tree__branch');
+        const collapsed = branch.classList.toggle('is-collapsed');
+        group.setAttribute('aria-expanded', String(!collapsed));
+        return;
+      }
+      const leaf = event.target.closest('[data-article]');
+      if (leaf) renderArticle(leaf.dataset.article);
+    });
+
+    tagFilters.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-tag]');
+      if (button) setTag(button.dataset.tag);
+    });
+
+    document.addEventListener('click', (event) => {
+      const tagLink = event.target.closest('[data-tag-link]');
+      if (tagLink) {
+        setTag(tagLink.dataset.tagLink);
+        return;
+      }
+      const relatedLink = event.target.closest('[data-related]');
+      if (relatedLink) {
+        event.preventDefault();
+        renderArticle(relatedLink.dataset.related);
+      }
+    });
+
+    searchInput.addEventListener('input', () => {
+      query = searchInput.value.trim().toLowerCase();
+      searchClear.hidden = !searchInput.value;
+      applyFilters();
+    });
+
+    searchClear.addEventListener('click', () => {
+      searchInput.value = '';
+      query = '';
+      searchClear.hidden = true;
+      searchInput.focus();
+      applyFilters();
+    });
+
+    document.getElementById('topbar-search').addEventListener('click', () => {
+      searchInput.focus();
+      searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      }
+    });
+
+    document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+    const toastNewArticle = () => showToast('В прототипе создание статьи не подключено — это макет раздела.');
+    document.getElementById('new-article').addEventListener('click', toastNewArticle);
+    document.getElementById('new-article-2').addEventListener('click', toastNewArticle);
+
+    document.querySelectorAll('[data-feedback]').forEach((button) => {
+      button.addEventListener('click', () => {
+        showToast(button.dataset.feedback === 'yes' ? 'Спасибо! Отметили статью полезной.' : 'Спасибо! Передадим статью на доработку.');
+      });
+    });
+
+    const menuButton = document.getElementById('menu-btn');
+    const rail = document.getElementById('rail');
+    const scrim = document.getElementById('rail-scrim');
+    const closeRail = () => {
+      rail.classList.remove('is-open');
+      scrim.classList.remove('is-visible');
+    };
+    menuButton.addEventListener('click', () => {
+      rail.classList.toggle('is-open');
+      scrim.classList.toggle('is-visible');
+    });
+    scrim.addEventListener('click', closeRail);
+    window.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeRail();
+    });
+
+    updateTagCounts();
+    const initialId = location.hash.replace('#', '');
+    renderArticle(articles[initialId] ? initialId : 'tariff-setup', false);
+    setTag('all');
+    window.addEventListener('scroll', updateToc, { passive: true });
+  </script>
+</body>
+</html>
