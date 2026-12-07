@@ -998,6 +998,8 @@
     .help-card { background: var(--paper-warm); }
     .help-card p { font-size: 12.5px; line-height: 18px; color: var(--ink-500); margin-bottom: 10px; }
 
+    .print-cover { display: none; }
+
     /* ── Toast ──────────────────────────────────────────────────────────── */
     .toast {
       position: fixed;
@@ -1094,21 +1096,26 @@
       }
     }
 
-    @media print {
-      body { background: #fff; }
-      .topbar, .rail, .kb-tree, .kb-aside, .kb-toolbar, .page-head__actions, .view-tabs, .article-foot, .toast, .rail-scrim { display: none !important; }
-      .shell { display: block; }
-      .main { padding: 0; }
-      .kb-layout { display: block; }
-      .kb-article { border: 0; padding: 0; }
-      .article-body { max-width: none; }
-      .article-body h2 { break-after: avoid; }
-      .data-table { min-width: 0; }
-      .data-table tr { break-inside: avoid; }
-    }
   </style>
 </head>
 <body>
+  <div class="print-cover" id="print-cover" aria-hidden="true">
+    <div class="print-cover__top">
+      <img class="print-cover__logo" src="assets/logo.png" alt="А-Страхование" />
+      <span class="print-cover__brand">Бэкофис · База знаний</span>
+    </div>
+    <div class="print-cover__main">
+      <div class="print-cover__eyebrow" id="print-cover-category">Кейс · Тарифы и покрытия</div>
+      <div class="print-cover__rule"></div>
+      <h1 class="print-cover__title" id="print-cover-title">Как настроить тарифы через админку</h1>
+      <p class="print-cover__summary" id="print-cover-summary"></p>
+      <div class="print-cover__tags" id="print-cover-tags"></div>
+    </div>
+    <div class="print-cover__foot">
+      <div>Версия 1.0 · 04.12.2026</div>
+      <div>Внутренняя инструкция · для администраторов продукта</div>
+    </div>
+  </div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4v12"/><path d="M4 10h12"/></symbol>
     <symbol id="i-search" viewBox="0 0 20 20"><circle cx="8.6" cy="8.6" r="5.4"/><path d="m12.7 12.7 4 4"/></symbol>
@@ -1133,6 +1140,7 @@
     <symbol id="i-check" viewBox="0 0 20 20"><path d="m4 10.5 4 4L16 5.5"/></symbol>
     <symbol id="i-alert" viewBox="0 0 20 20"><path d="M10 3 17.5 16.5h-15L10 3Z"/><path d="M10 8v3.5"/><circle cx="10" cy="14" r=".7" fill="currentColor" stroke="none"/></symbol>
     <symbol id="i-print" viewBox="0 0 20 20"><path d="M6 7V3h8v4"/><rect x="3" y="7" width="14" height="7" rx="1.5"/><path d="M6 12h8v5H6z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 20 20"><path d="M10 3v10"/><path d="m6 9 4 4 4-4"/><path d="M3.5 14v1.5a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V14"/></symbol>
     <symbol id="i-external" viewBox="0 0 20 20"><path d="M11 3.5h5.5V9"/><path d="m16.5 3.5-6.5 6.5"/><path d="M8 4.5H5a1.5 1.5 0 0 0-1.5 1.5v9A1.5 1.5 0 0 0 5 16.5h9a1.5 1.5 0 0 0 1.5-1.5v-3"/></symbol>
     <symbol id="i-filter" viewBox="0 0 20 20"><path d="M3 4.5h14l-5.5 6v5L8.5 17v-6.5L3 4.5Z"/></symbol>
     <symbol id="i-x" viewBox="0 0 20 20"><path d="m4.5 4.5 11 11M15.5 4.5l-11 11"/></symbol>
@@ -1285,10 +1293,10 @@
               </div>
             </div>
             <div class="page-head__actions">
-              <button class="btn btn--secondary" id="print-btn" type="button">
-                <svg class="icon icon--sm"><use href="#i-print"/></svg>
-                Печать
-              </button>
+              <a class="btn btn--secondary" href="instructions.pdf" download>
+                <svg class="icon icon--sm"><use href="#i-download"/></svg>
+                PDF
+              </a>
               <button class="btn btn--primary" id="new-article-2" type="button">
                 <svg class="icon icon--sm"><use href="#i-plus"/></svg>
                 Новая статья
@@ -1961,6 +1969,10 @@
       const article = articles[id] || articles['tariff-setup'];
       const actualId = articles[id] ? id : 'tariff-setup';
       articleKicker.innerHTML = `<span>${article.kicker}</span><span class="article-kicker__sep"></span><span>${article.category}</span>`;
+      document.getElementById('print-cover-category').textContent = `${article.kicker} · ${article.category}`;
+      document.getElementById('print-cover-title').textContent = article.title;
+      document.getElementById('print-cover-summary').textContent = article.summary;
+      document.getElementById('print-cover-tags').innerHTML = article.tags.map((tag) => tagChip(tag)).join('');
       articleTitle.textContent = article.title;
       articleSummary.textContent = article.summary;
       articleMeta.innerHTML = `
@@ -2086,7 +2098,6 @@
       }
     });
 
-    document.getElementById('print-btn').addEventListener('click', () => window.print());
 
     const toastNewArticle = () => showToast('В прототипе создание статьи не подключено — это макет раздела.');
     document.getElementById('new-article').addEventListener('click', toastNewArticle);
